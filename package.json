@@ -1,0 +1,50 @@
+{
+  "name": "@vpalmisano/cohere-nano-web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vpalmisano/cohere-nano-web.git"
+  },
+  "author": {
+    "name": "Vittorio Palmisano",
+    "url": "https://github.com/vpalmisano"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "version": "0.1.1",
+  "description": "Browser-side Cohere Transcribe 2 Nano inference with word-level timestamps",
+  "type": "module",
+  "license": "MIT",
+  "types": "./src/index.d.ts",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "src/index.js",
+    "src/index.d.ts",
+    "src/cohere-nano/",
+    "src/lib/"
+  ],
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/cohere-nano/worker.js"
+  },
+  "dependencies": {
+    "debug": "^4.4.3"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

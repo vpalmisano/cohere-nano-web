@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Cohere Transcribe 2 Nano</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #111827;
+        color: #e5e7eb;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 1rem;
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      label {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      input,
+      select,
+      button {
+        min-height: 2.75rem;
+        border: 1px solid #4b5563;
+        border-radius: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        background: #1f2937;
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        background: #2563eb;
+        border-color: #2563eb;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      section {
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        color: #9ca3af;
+      }
+
+      footer a {
+        color: #93c5fd;
+      }
+
+      ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 0.3rem 1rem;
+        padding-left: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cohere Transcribe 2 Nano</h1>
+      <p>
+        Transcription runs locally in your browser using WebGPU. Audio is not
+        uploaded.
+      </p>
+      <label>
+        Media file
+        <input id="audio" type="file" accept="audio/*,video/*" />
+      </label>
+      <label>
+        Language
+        <select id="language">
+          <option value="auto">Auto detect</option>
+          <option value="en">English</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="es">Spanish</option>
+          <option value="it">Italian</option>
+          <option value="pt">Portuguese</option>
+          <option value="nl">Dutch</option>
+          <option value="pl">Polish</option>
+          <option value="el">Greek</option>
+          <option value="ar">Arabic</option>
+          <option value="ja">Japanese</option>
+          <option value="zh">Chinese</option>
+          <option value="vi">Vietnamese</option>
+          <option value="ko">Korean</option>
+        </select>
+      </label>
+      <label>
+        Transcript mode
+        <select id="mode">
+          <option value="verbatim">Verbatim</option>
+          <option value="clean">Clean</option>
+        </select>
+      </label>
+      <button id="transcribe" disabled>Transcribe</button>
+      <p id="status" role="status">Choose an audio file.</p>
+      <section>
+        <h2>Transcript</h2>
+        <p id="text"></p>
+        <ol id="words"></ol>
+      </section>
+      <footer>
+        <small>
+          <a href="https://github.com/vpalmisano/cohere-nano-web">GitHub</a>
+          ·
+          <a href="https://huggingface.co/vpalmisano/cohere-nano-web">Hugging Face</a>
+          · Browser inference and alignment adapted from
+          <a
+            href="https://github.com/oaustegard/experiments/tree/main/cohere-transcribe-pack"
+            >Oskar Austegard's cohere-transcribe-pack</a
+          >.
+        </small>
+      </footer>
+    </main>
+    <script type="module" src="/src/demo.js"></script>
+  </body>
+</html>

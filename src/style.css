@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111827;
+  color: #e5e7eb;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input,
+select,
+button {
+  min-height: 2.75rem;
+  border: 1px solid #4b5563;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #1f2937;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  background: #2563eb;
+  border-color: #2563eb;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+section {
+  overflow-wrap: anywhere;
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.3rem 1rem;
+  padding-left: 1.5rem;
+}
